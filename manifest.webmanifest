@@ -3,7 +3,7 @@
   "short_name": "가스기능장",
   "start_url": "./",
   "scope": "./",
-  "display": "browser",
+  "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#ffd000",
   "icons": [

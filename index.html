@@ -6,10 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>가스기능장 필기 연습</title>
 <meta name="theme-color" content="#ffd000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="가스기능장">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
-<meta name="claude:search" content="가스기능장 필기시험 공부 앱. 세 과목 이론을 중요도 순서로 하루 한 시간씩 읽고 확인문제와 복습을 끝내야 다음으로 넘어가며, 620문제 실전 모의고사는 80점을 넘을 때마다 새 문제 20개가 열립니다. 오답노트와 진도표, 손글씨와 타이핑이 되는 팝업 메모장, Google 로그인 저장이 있고 가스배관 노란색과 빨간색을 쓴 문제집 형태의 화면입니다.">
+<meta name="claude:search" content="가스기능장 필기시험 공부 앱. 세 과목 이론을 중요도 순서로 하루 한 시간씩 읽고 확인문제와 복습을 끝내야 다음으로 넘어가며, 620문제 실전 모의고사는 80점을 넘을 때마다 새 문제 20개가 열립니다. 오답노트와 진도표, 손글씨와 타이핑이 되는 팝업 메모장, 백업 파일이 있고 가스배관 노란색과 빨간색을 쓴 문제집 형태의 화면입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -123,21 +127,9 @@ footer{padding-bottom:90px!important;border-top:1px solid var(--line);color:var(
 #memo .mf button{border:1.5px solid var(--line);background:#fff;font:600 13px "IBM Plex Sans KR",sans-serif;min-height:34px;padding:0 10px;border-radius:8px;cursor:pointer}
 @media (max-width:600px){#memo{left:8px!important;right:8px!important;top:auto!important;bottom:76px;width:auto;height:52vh}#memo.full{height:calc(100vh - 96px)}}
 #memo.full{width:min(900px,calc(100vw - 32px));height:calc(100vh - 110px)}
-#acct{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:600}
-#acct button{border:2px solid var(--yk);background:transparent;color:var(--yk);font:700 14px "IBM Plex Sans KR",sans-serif;min-height:40px;padding:0 14px;border-radius:20px;cursor:pointer}
-#acct button.pri{background:var(--yk);color:var(--y)}
-.sheet{position:fixed;inset:0;z-index:80;background:rgba(20,20,20,.45);display:none;align-items:center;justify-content:center;padding:16px}
-.sheet.on{display:flex}
-.sheet .in{background:#fff;border-radius:16px;max-width:420px;width:100%;padding:22px 20px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
-.sheet h2{margin-bottom:8px}
-.sheet .gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:700 16px "IBM Plex Sans KR",sans-serif;min-height:50px;border-radius:12px;cursor:pointer;margin:14px 0 8px}
-.sheet .gbtn svg{width:20px;height:20px}
-.sheet .lnk{width:100%;border:0;background:transparent;color:var(--mut);font:600 15px "IBM Plex Sans KR",sans-serif;min-height:44px;cursor:pointer;text-decoration:underline}
-.sheet .msg{color:var(--r);font-size:14px;min-height:1em;margin:4px 0}
-.env{background:var(--card);border-left:5px solid var(--r);padding:10px 12px;border-radius:0 10px 10px 0;font-size:14px;margin:8px 0}
-.hide{display:none!important}
 #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;z-index:90;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100vw - 32px)}
 #toast.on{opacity:1}
+header{padding-top:max(clamp(18px,3vw,36px),env(safe-area-inset-top))}
 </style>
 </head>
 <body>
@@ -147,7 +139,6 @@ footer{padding-bottom:90px!important;border-top:1px solid var(--line);color:var(
    <h1>가스기능장 필기</h1>
    <p>하루 한 시간 이론 · 실전 모의고사 · 오답노트</p>
   </div>
-  <div id="acct"></div>
   <div class="facts">
    <span><b>60</b>문항 4지선다</span>
    <span><b>60분</b>시험시간</span>
@@ -164,22 +155,9 @@ footer{padding-bottom:90px!important;border-top:1px solid var(--line);color:var(
 <main class="band"><div class="wrap" id="app"><p>문제와 이론을 불러오는 중입니다…</p></div></main>
 <footer class="band"><div class="wrap">
  <p>이론 요약과 문제는 가스기능장 출제 범위(가스이론, 가스의 제조 및 설비, 가스안전관리 및 공업경영)를 바탕으로 새로 만든 학습 자료이며 실제 기출문제가 아닙니다. 법령 수치는 개정될 수 있으니 시험 전 Q-net 출제기준과 최신 KGS 코드로 확인하세요. 이상한 문제는 ‘문제 신고’를 눌러 두면 다음에 고칠 수 있습니다.</p>
- <p id="sync">진도는 이 브라우저에 저장됩니다.</p>
- <p>버전 12.17-1</p>
+ <p id="sync">진도·오답노트·메모는 이 기기에만 저장돼요. 기기를 바꾸거나 앱을 지우기 전에 진도 탭에서 백업 파일을 저장해 두세요.</p>
+ <p>버전 12.17-2</p>
 </div></footer>
-<div class="sheet" id="loginM" role="dialog" aria-modal="true" aria-labelledby="loginT"><div class="in">
- <h2 id="loginT">로그인</h2>
- <p>Google로 로그인하면 진도·오답노트·메모가 계정에 저장돼서 휴대폰과 컴퓨터에서 이어서 공부할 수 있어요.</p>
- <div class="env hide" id="envNote"></div>
- <button class="gbtn" id="googleBtn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Google로 계속하기</button>
- <p class="msg" id="loginMsg" role="alert"></p>
- <button class="lnk" id="guestBtn">로그인 없이 이 기기에서만 쓰기</button>
-</div></div>
-<div class="sheet" id="migM" role="dialog" aria-modal="true" aria-labelledby="migT"><div class="in">
- <h2 id="migT">이 기기 기록을 옮길까요?</h2>
- <p id="migTxt"></p>
- <div class="row" style="margin-top:14px"><button class="btn pri" id="migYes">계정으로 옮기기</button><button class="btn" id="migNo">그대로 두기</button></div>
-</div></div>
 <div id="toast" role="status"></div>
 <button id="memoBtn" aria-expanded="false" aria-controls="memo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/><path d="M14 6l3 3"/></svg>메모</button>
 <section id="memo" role="dialog" aria-label="메모장">
@@ -197,7 +175,6 @@ footer{padding-bottom:90px!important;border-top:1px solid var(--line);color:var(
  <div class="mb"><canvas id="mCv"></canvas><textarea id="mTx" placeholder="여기에 타이핑하세요" hidden></textarea></div>
  <div class="mf"><button id="mPrev">‹ 이전</button><span id="mPage">1 / 1쪽</span><button id="mNext">다음 ›</button><button id="mClear">이 쪽 지우기</button></div>
 </section>
-<script src="config.js"></script>
 <script>
 {
 const SUB={A:'가스이론',B:'가스의 제조 및 설비',C:'가스안전관리·공업경영'};
@@ -213,19 +190,12 @@ const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMon
 let D=null,QM={},UM={};
 let P=null,view='study',ex=null,drill=null,timer=null;
 const blank=()=>({upd:0,unlocked:EXAM_N,exams:[],wrong:{},star:{},flag:{},sIdx:0,round:1,cur:null,log:[]});
-// ── 저장: 이 기기(localStorage, 키 앞에 gm.) + 로그인하면 Firestore gasUsers/{uid}
+// ── 저장: 이 기기 localStorage만 (같은 주소의 다른 앱과 공간을 같이 쓰므로 키 앞에 gm.)
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem('gm.'+k)||'null')}catch(e){return null}};
-const lsSet=(k,v)=>{try{localStorage.setItem('gm.'+k,JSON.stringify(v))}catch(e){}};
-let OWN='guest',USER=null,fb=null,unsub=null,saveT=null,pendingRemote=null;
-const loadLocal=()=>lsGet('p.'+OWN);
-const syncTxt=t=>{document.getElementById('sync').textContent=t};
-function save(){
- P.upd=Date.now();lsSet('p.'+OWN,P);
- if(USER&&fb){const uid=USER.uid,snap=JSON.stringify(P),upd=P.upd;clearTimeout(saveT);saveT=setTimeout(()=>{
-  fb.F.setDoc(fb.F.doc(fb.db,'gasUsers',uid),{p:snap,upd},{merge:true}).then(()=>syncTxt('진도가 Google 계정에 저장됐어요.'))
-   .catch(e=>{console.error(e);syncTxt('서버 저장 실패('+((e&&e.code)||'오류')+'). 이 기기에는 저장됐어요.')})},1200)}
-}
-const toast=t=>{const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)};
+const lsSet=(k,v)=>{try{localStorage.setItem('gm.'+k,JSON.stringify(v));return true}catch(e){return false}};
+const loadLocal=()=>lsGet('p');
+function save(){P.upd=Date.now();if(!lsSet('p',P))toast('기기 저장 공간이 부족해요. 메모 일부를 지워 주세요.')}
+const toast=t=>{const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2400)};
 
 // ── 세션(하루 할당량) 구성
 // 15개 = 중요도 5→1 × 과목 A,B,C. 각 세션: 해당 과목·중요도의 2개 단원 이론 + 확인문제 + (2번째 세션부터) 같은 과목 복습
@@ -417,13 +387,18 @@ function mapView(){
  <div class="score"><div>끝낸 할당량<b>${P.log.length}</b></div><div>열린 시험 문제<b>${Math.min(P.unlocked,D.order.length)}</b></div><div>오답노트<b>${Object.keys(P.wrong).length}</b></div></div>
  ${P.log.length?'<h3>최근 공부 기록</h3>'+P.log.slice(-8).reverse().map(l=>{const {s,lv}=sessInfo(l.i);const p=Math.round(l.ok/Math.max(1,l.tot)*100);return `<div class="hb"><span>${esc(l.d)} · ${SUBN[s]} ${lv}단계</span><span class="t"><i class="${p<60?'lo':''}" style="width:${p}%"></i></span><span>${p}%</span></div>`}).join(''):''}
  ${Object.keys(P.flag).length?`<p class="small">신고한 문제 ${Object.keys(P.flag).length}개: Claude에게 ‘신고한 문제 고쳐줘’라고 하면 확인합니다.</p>`:''}
+ <h3>백업</h3><p class="small">이 앱의 기록은 이 기기에만 있어요. 앱(홈 화면 아이콘)을 지우거나 기기를 바꾸면 사라지니, 가끔 백업 파일을 저장해 두세요. 다른 기기에서는 ‘백업 불러오기’로 이어서 할 수 있어요.</p>
+ <div class="row"><button class="btn pri" id="bkSave">백업 파일 저장</button><button class="btn" id="bkLoad">백업 불러오기</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
+ <p class="small" id="bkMsg"></p>
  <h3>처음부터 다시</h3><p class="small">진도, 시험 기록, 오답노트를 모두 지웁니다.</p><button class="btn" id="reset">전체 초기화</button>`;
+ document.getElementById('bkSave').onclick=backupSave;
+ document.getElementById('bkLoad').onclick=()=>document.getElementById('bkFile').click();
+ document.getElementById('bkFile').onchange=e=>{const f=e.target.files[0];if(f)backupLoad(f);e.target.value=''};
  const rb=document.getElementById('reset');rb.onclick=()=>{if(rb.dataset.c!=='1'){rb.dataset.c='1';rb.textContent='한 번 더 누르면 모두 지웁니다';return}P=blank();save();render()};
 }
 
 function render(){
  if(!D)return;
- if(pendingRemote&&!ex&&!drill){P=pendingRemote;pendingRemote=null}
  if(view==='study')study();
  else if(view==='exam')ex?examQ():examHome();
  else if(view==='wrong')wrongView();
@@ -435,70 +410,26 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Enter'){const n=document.getElementById('nx');if(n&&document.activeElement!==n){e.preventDefault();n.click()}}
 });
 
-// ── Google 로그인 (Firebase)
-const CFG=window.GM_FIREBASE_CONFIG;
-const FB='https://www.gstatic.com/firebasejs/13.3.0/';
-const fbReady=(async()=>{if(!CFG||!CFG.apiKey||/여기/.test(CFG.apiKey))return null;try{
- const [{initializeApp},A,F]=await Promise.all([import(FB+'firebase-app.js'),import(FB+'firebase-auth.js'),import(FB+'firebase-firestore.js')]);
- const fapp=initializeApp(CFG);fb={A,F,auth:A.getAuth(fapp),db:F.getFirestore(fapp)};return fb}
- catch(e){console.error('Firebase 초기화 실패',e);return null}})();
-const $$=id=>document.getElementById(id);
-const IS_STANDALONE=!!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
-const IS_INAPP=/KAKAOTALK|Instagram|FBAN|FBAV|NAVER\(|Line\/|DaumApps|everytimeApp|Twitter/i.test(navigator.userAgent);
-function envNote(){const n=$$('envNote');
- if(IS_STANDALONE)n.innerHTML='지금은 <b>홈 화면 웹 앱</b>으로 열려 있어서 Google 로그인이 안 돼요. Safari에서 <b>'+esc(location.origin+location.pathname)+'</b> 을 열어 로그인해 주세요. 홈 화면에 다시 추가할 때 <b>‘웹 앱으로 열기’를 끄면</b> 아이콘으로도 로그인할 수 있어요.';
- else if(IS_INAPP)n.innerHTML='카카오톡·인스타그램 같은 <b>앱 속 브라우저</b>에서는 Google 로그인이 안 돼요. 오른쪽 위 메뉴에서 <b>Safari(기본 브라우저)로 열기</b>를 눌러 주세요.';
- else n.textContent='';n.classList.toggle('hide',!n.textContent)}
-const openSheet=id=>$$(id).classList.add('on'),closeSheet=id=>$$(id).classList.remove('on');
-function acct(){const a=$$('acct');
- if(USER){a.innerHTML=`<span>${esc(USER.displayName||USER.email||'내 계정')}</span><button id="outBtn">로그아웃</button>`;$$('outBtn').onclick=signOut}
- else{a.innerHTML='<button class="pri" id="inBtn">로그인</button><span>이 기기에만 저장 중</span>';$$('inBtn').onclick=()=>{$$('loginMsg').textContent='';envNote();openSheet('loginM')}}}
-const progressOf=p=>p?((p.round||1)-1)*15+(p.sIdx||0)+(p.log||[]).length/100+(p.exams||[]).length/1000+Object.keys(p.wrong||{}).length/1e5+(p.cur?(Object.keys(p.cur.secs||{}).length+Object.keys(p.cur.ca||{}).length+Object.keys(p.cur.ra||{}).length)/1e7:0):0;
-const hasProgress=p=>progressOf(p)>0||!!(p&&(Object.keys(p.star||{}).length||(p.unlocked||EXAM_N)>EXAM_N));
-// 두 기록 합치기: 더 많이 진행한 쪽을 바탕으로, 오답·암기·신고 표시는 모두 남김
-function mergeP(a,b){if(!a)return b;if(!b)return a;const base=JSON.parse(JSON.stringify(progressOf(a)>=progressOf(b)?a:b)),o=progressOf(a)>=progressOf(b)?b:a;
- base.wrong=base.wrong||{};base.star=base.star||{};base.flag=base.flag||{};
- for(const k in o.wrong||{})base.wrong[k]=Math.max(base.wrong[k]||0,o.wrong[k]);
- Object.assign(base.star,o.star||{});Object.assign(base.flag,o.flag||{});base.unlocked=Math.max(base.unlocked||EXAM_N,o.unlocked||EXAM_N);
- if((o.exams||[]).length>(base.exams||[]).length)base.exams=o.exams;return base}
-let entering=false;
-async function enterUser(u){if(entering)return;entering=true;
- try{USER=u;OWN=u.uid;let local=lsGet('p.'+OWN),remote=null;
-  try{const sn=await fb.F.getDoc(fb.F.doc(fb.db,'gasUsers',u.uid));if(sn.exists()&&sn.data().p)remote=JSON.parse(sn.data().p)}catch(e){console.error(e)}
-  const cur=(remote&&local)?((remote.upd||0)>=(local.upd||0)?remote:local):(remote||local);
-  P=Object.assign(blank(),cur||{});ex=null;drill=null;clearInterval(timer);
-  lsSet('choice','google');acct();closeSheet('loginM');render();
-  if(cur!==remote)save();
-  toast(remote?'계정 기록을 불러왔어요':'로그인했어요. 이제 계정에 저장돼요');
-  syncTxt('진도·오답노트·메모가 Google 계정에 저장돼요.');
-  askMove(u.uid);
-  if(unsub)unsub();
-  unsub=fb.F.onSnapshot(fb.F.doc(fb.db,'gasUsers',u.uid),sn=>{if(sn.metadata.hasPendingWrites||!sn.exists())return;const d=sn.data();if(!d.p||!USER||USER.uid!==u.uid)return;
-   if((d.upd||0)>(P.upd||0)){const np=Object.assign(blank(),JSON.parse(d.p));lsSet('p.'+OWN,np);if(ex||drill){pendingRemote=np}else{P=np;render();toast('다른 기기에서 한 공부를 반영했어요')}}},e=>console.error(e));
- }finally{entering=false}}
-// 같은 브라우저의 로그인 전 기록을 계정으로 옮기기 (계정마다 한 번만 물어봄)
-function askMove(uid){if(lsGet('moved.'+uid))return;const g=lsGet('p.guest');if(!hasProgress(g))return;
- const done=v=>{lsSet('moved.'+uid,v);closeSheet('migM')};
- {const n=((g.round||1)-1)*15+(g.sIdx||0),w=Object.keys(g.wrong||{}).length,parts=[];if(n)parts.push(`할당량 ${n}개 완료`);if(w)parts.push(`오답노트 ${w}문제`);if(!parts.length)parts.push('진행 중인 할당량');
- $$('migTxt').textContent=`로그인하기 전에 이 기기에서 공부한 기록(${parts.join(', ')})이 있어요. 옮기면 계정 기록과 합쳐서 더 많이 진행한 쪽 진도를 남기고, 오답·암기 표시는 모두 합쳐요.`}
- openSheet('migM');
- $$('migYes').onclick=()=>{if(!USER||USER.uid!==uid){closeSheet('migM');return}P=Object.assign(blank(),mergeP(P,g));save();render();done('moved');toast('이 기기 기록을 계정으로 옮겼어요')};
- $$('migNo').onclick=()=>{done('declined');toast('이 기기 기록은 그대로 남아 있어요')}}
-async function signOut(){if(fb){try{await fb.A.signOut(fb.auth)}catch(e){}}if(unsub){unsub();unsub=null}
- USER=null;OWN='guest';P=Object.assign(blank(),loadLocal()||{});ex=null;drill=null;clearInterval(timer);acct();render();syncTxt('로그아웃했어요. 지금은 이 브라우저에만 저장돼요.')}
-$$('googleBtn').onclick=async()=>{const msg=$$('loginMsg');msg.textContent='';
- if(IS_STANDALONE||IS_INAPP){envNote();msg.textContent='이 화면에서는 Google 로그인을 할 수 없어요. 위 안내를 봐 주세요.';return}
- const f=await fbReady;if(!f){msg.textContent='로그인 기능을 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.';return}
- try{const r=await f.A.signInWithPopup(f.auth,new f.A.GoogleAuthProvider());await enterUser(r.user)}
- catch(e){const c=e&&e.code;msg.textContent=c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request'?'로그인 창이 닫혔어요. 다시 눌러 주세요.':
-  c==='auth/popup-blocked'?'팝업이 차단됐어요. 팝업을 허용한 뒤 다시 눌러 주세요.':
-  c==='auth/unauthorized-domain'?'이 주소가 Firebase 승인된 도메인에 없어요.':'로그인에 실패했어요 ('+(c||'알 수 없는 오류')+')'}};
-$$('guestBtn').onclick=()=>{lsSet('choice','guest');closeSheet('loginM')};
-// 메모장이 쓰는 계정 저장: gasUsers/{uid}/memos/{할당량}
-window.gmCloud={owner:()=>OWN,
- get:async k=>{if(!USER||!fb)return null;try{const sn=await fb.F.getDoc(fb.F.doc(fb.db,'gasUsers',USER.uid,'memos',k));if(!sn.exists())return null;const d=sn.data();return {pages:JSON.parse(d.pages||'[]'),upd:d.upd||0}}catch(e){console.error(e);return null}},
- put:(k,M)=>{if(!USER||!fb)return 'local';const pages=JSON.stringify(M.pages);if(pages.length>900000)return 'big';
-  fb.F.setDoc(fb.F.doc(fb.db,'gasUsers',USER.uid,'memos',k),{pages,upd:M.upd||Date.now()}).catch(e=>console.error(e));return 'cloud'}};
+// ── 백업: 진도와 메모(gm. 키 전부)를 JSON 파일 하나로
+async function backupSave(){
+ const data={app:'gas-master',v:1,at:new Date().toISOString(),keys:{}};
+ for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('gm.'))data.keys[k]=localStorage.getItem(k)}
+ const name=`gas-master-backup-${today()}.json`,blob=new Blob([JSON.stringify(data)],{type:'application/json'});
+ const msg=document.getElementById('bkMsg');
+ try{const file=new File([blob],name,{type:'application/json'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});msg.textContent='백업 파일을 보냈어요. 파일 앱이나 메일에 저장해 두세요.';return}}catch(e){if(e&&e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+ msg.textContent='백업 파일('+name+')을 저장했어요.'}
+function backupLoad(f){const msg=document.getElementById('bkMsg');const rd=new FileReader();
+ rd.onload=()=>{let d;try{d=JSON.parse(rd.result)}catch(e){msg.textContent='백업 파일을 읽지 못했어요.';return}
+  if(!d||d.app!=='gas-master'||!d.keys||!d.keys['gm.p']){msg.textContent='이 앱의 백업 파일이 아니에요.';return}
+  const b=document.getElementById('bkLoad');
+  if(b.dataset.c!=='1'){b.dataset.c='1';b._f=f;b.textContent='지금 기록을 백업으로 바꿀까요? 한 번 더 누르면 바꿉니다';
+   b.onclick=()=>backupLoad(b._f);msg.textContent=`${(d.at||'').slice(0,10)}에 만든 백업이에요.`;return}
+  for(const k of Object.keys(localStorage))if(k.startsWith('gm.'))localStorage.removeItem(k);
+  try{for(const k in d.keys)if(k.startsWith('gm.'))localStorage.setItem(k,d.keys[k])}catch(e){msg.textContent='저장 공간이 부족해 일부만 불러왔어요.'}
+  P=Object.assign(blank(),loadLocal()||{});ex=null;drill=null;clearInterval(timer);toast('백업을 불러왔어요');render()};
+ rd.readAsText(f)}
 window.gqMemoKey=()=>{if(P&&P.cur&&view==='study'){const {s:x,lv}=sessInfo(P.cur.idx);return {k:'s'+P.cur.round+'-'+P.cur.idx,t:`메모 · ${SUBN[x]} 중요도 ${lv}단계`}}return {k:'free',t:'메모 · 자유 노트'}};
 (async()=>{
  try{
@@ -506,31 +437,23 @@ window.gqMemoKey=()=>{if(P&&P.cur&&view==='study'){const {s:x,lv}=sessInfo(P.cur
   D.q.forEach(q=>QM[q.id]=q);D.units.forEach(u=>UM[u.id]=u);
  }catch(e){app.innerHTML='<p>자료를 불러오지 못했습니다. 페이지를 새로고침해 주세요.</p>';return}
  P=Object.assign(blank(),loadLocal()||{});
- acct();render();
- if(!lsGet('choice')){envNote();openSheet('loginM')}
- fbReady.then(f=>{if(!f){syncTxt('로그인 기능을 불러오지 못해 이 브라우저에만 저장돼요.');return}
-  f.A.onAuthStateChanged(f.auth,u=>{if(u&&(!USER||USER.uid!==u.uid))enterUser(u)})});
+ render();
 })();
 }
 </script>
 <script>
 {
-// 메모장: 할당량마다 따로 저장되는 손글씨(기본) + 타이핑 메모. 이 기기 브라우저에 저장.
+// 메모장: 할당량마다 따로 저장되는 손글씨(기본) + 타이핑 메모. 이 기기에만 저장(gm.memo.할당량).
 const $=id=>document.getElementById(id);
 const box=$('memo'),btn=$('memoBtn'),cv=$('mCv'),tx=$('mTx'),ctx=cv.getContext('2d');
 const W=[2,4,7],WN=['가늘게','보통','굵게'];
 let tool='pen',color='#141414',wi=0,mode='pen',key=null,M=null,pg=0,redo=[],cur=null,saveT=null;
 const keyNow=()=>window.gqMemoKey?window.gqMemoKey():{k:'free',t:'메모'};
-const C=()=>window.gmCloud;const own=()=>C()?C().owner():'guest';
-const lk=k=>'gm.memo.'+own()+'.'+k;
-const load=k=>{try{return JSON.parse(localStorage.getItem(lk(k)))}catch(e){return null}};
-let cT=null;
-function save(){M.upd=Date.now();try{localStorage.setItem(lk(key),JSON.stringify(M))}catch(e){$('mPage').textContent='저장 공간이 부족합니다'}
- if(C()){const k=key,m=M;clearTimeout(cT);cT=setTimeout(()=>{if(C().put(k,m)==='big')$('mPage').textContent='메모가 너무 커서 이 기기에만 저장돼요'},1500)}}
+const load=k=>{try{return JSON.parse(localStorage.getItem('gm.memo.'+k))}catch(e){return null}};
+function save(){M.upd=Date.now();try{localStorage.setItem('gm.memo.'+key,JSON.stringify(M))}catch(e){$('mPage').textContent='저장 공간이 부족해요. 쪽을 지워 주세요'}}
 function open(){
  const n=keyNow();key=n.k;M=load(key)||{pages:[{s:[],t:''}]};pg=Math.min(pg,M.pages.length-1);if(M.k!==key)pg=0;M.k=key;
  $('memoTitle').textContent=n.t;box.classList.add('open');btn.setAttribute('aria-expanded','true');size();show();
- if(C()){const k=key,o=own();C().get(k).then(r=>{if(!r||key!==k||own()!==o)return;if((r.upd||0)>(M.upd||0)){M={k,pages:r.pages.length?r.pages:[{s:[],t:''}],upd:r.upd};try{localStorage.setItem(lk(k),JSON.stringify(M))}catch(e){}pg=Math.min(pg,M.pages.length-1);show()}})}
 }
 function close(){box.classList.remove('open');btn.setAttribute('aria-expanded','false')}
 btn.onclick=()=>box.classList.contains('open')?close():open();
@@ -580,8 +503,9 @@ $('memoHead').addEventListener('pointerdown',e=>{if(e.target.tagName==='BUTTON'|
 $('memoHead').addEventListener('pointermove',e=>{if(!drag)return;const l=Math.max(0,Math.min(innerWidth-box.offsetWidth,e.clientX-drag.x)),t=Math.max(0,Math.min(innerHeight-60,e.clientY-drag.y));box.style.left=l+'px';box.style.top=t+'px';box.style.right='auto';box.style.bottom='auto'});
 $('memoHead').addEventListener('pointerup',()=>drag=null);
 // 할당량이 바뀌면 열려 있는 메모도 바꿈
-let lastOwn=own();setInterval(()=>{if(box.classList.contains('open')&&(keyNow().k!==key||own()!==lastOwn)){pg=0;open()}lastOwn=own()},1500);
+setInterval(()=>{if(box.classList.contains('open')&&keyNow().k!==key){pg=0;open()}},1500);
 }
 </script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>
 </html>
