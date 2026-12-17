@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 각 사용자의 진행 기록: 본인만 읽고 쓰기
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+    // 가스기능장 필기 앱(gas-master): 각 사용자의 진도와 메모는 본인만 읽고 쓰기
+    match /gasUsers/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+      match /memos/{memo} {
+        allow read, write: if request.auth != null && request.auth.uid == uid;
+      }
+    }
+    // 스테이지별 순위: 누구나 읽기(게스트 비교용), 구글 로그인 본인만 자기 기록 1개 쓰기
+    match /ranks/{key}/times/{uid} {
+      allow read: if true;
+      allow create: if isGoogleOwner(uid) && validRecord();
+      allow update: if isGoogleOwner(uid) && validRecord()
+                    && request.resource.data.sec < resource.data.sec;
+    }
+    // 수식 신호등 1:1 대결 방: 로그인한 사람은 읽기, 방 참가자만 수정, 빈 자리에는 본인만 입장
+    match /eqRooms/{rid} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && request.resource.data.host == request.auth.uid
+                    && request.resource.data.players == [request.auth.uid];
+      allow update: if request.auth != null && (
+          request.auth.uid in resource.data.players
+          || (resource.data.guest == null && request.resource.data.guest == request.auth.uid
+              && request.resource.data.players == [resource.data.host, request.auth.uid]));
+      allow delete: if request.auth != null && request.auth.uid == resource.data.host;
+    }
+    function isGoogleOwner(uid) {
+      return request.auth != null && request.auth.uid == uid
+        && request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+    function validRecord() {
+      return request.resource.data.keys().hasOnly(['sec', 'nick', 't'])
+        && request.resource.data.sec is int
+        && request.resource.data.sec > 0 && request.resource.data.sec < 360000
+        && request.resource.data.nick is string && request.resource.data.nick.size() <= 20
+        && request.resource.data.t is int;
+    }
+  }
+}

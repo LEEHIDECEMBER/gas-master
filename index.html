@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가스기능장 필기 연습</title>
+<meta name="theme-color" content="#ffd000">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="claude:search" content="가스기능장 필기시험 공부 앱. 세 과목 이론을 중요도 순서로 하루 한 시간씩 읽고 확인문제와 복습을 끝내야 다음으로 넘어가며, 620문제 실전 모의고사는 80점을 넘을 때마다 새 문제 20개가 열립니다. 오답노트와 진도표, 손글씨와 타이핑이 되는 팝업 메모장, Google 로그인 저장이 있고 가스배관 노란색과 빨간색을 쓴 문제집 형태의 화면입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#ffffff;--ink:#141414;--mut:#5b5b5b;--y:#ffd000;--yk:#141414;--r:#d7261b;--ok:#0b7a3b;--line:#e3e0d6;--card:#faf8f1}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(18px,3vw,36px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto}
+header{background:var(--y);color:var(--yk)}
+header .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.2;margin:0 0 12px}
+h3{font-size:18px;margin:22px 0 8px}
+header p{margin:6px 0 0;font-size:15px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;font-weight:600}
+.facts b{font-size:22px;display:block;line-height:1.1}
+nav{display:flex;border-bottom:3px solid var(--yk);background:var(--y);padding-inline:max(5vw,16px);overflow-x:auto}
+nav button{flex:none;border:0;background:transparent;color:var(--yk);font:600 16px "IBM Plex Sans KR",sans-serif;padding:12px 16px;min-height:44px;cursor:pointer;border-radius:8px 8px 0 0}
+nav button[aria-selected=true]{background:var(--yk);color:var(--y)}
+button{font:inherit}
+.btn{border:2px solid var(--ink);background:transparent;color:var(--ink);font-weight:600;padding:10px 18px;min-height:44px;border-radius:10px;cursor:pointer}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.sm{padding:6px 12px;min-height:36px;font-size:14px;border-width:1.5px}
+:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-bottom:8px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:20px}
+.bar i{display:block;height:100%;background:var(--r)}
+.q{font-size:clamp(18px,2.4vw,20px);font-weight:600;line-height:1.5;margin:0 0 16px}
+ol.opts{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ol.opts button{width:100%;text-align:left;display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:13px 16px;min-height:52px;border-radius:12px;cursor:pointer;font-size:16px;line-height:1.5}
+ol.opts button .n{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-size:14px;font-weight:700}
+ol.opts button.sel{border-color:var(--ink)}
+ol.opts button.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+ol.opts button.bad{border-color:var(--r);background:color-mix(in srgb,var(--r) 12%,var(--card))}
+.exp{margin-top:16px;padding:14px 18px;border-left:5px solid var(--y);background:var(--card);border-radius:0 12px 12px 0}
+.exp b.v{display:block;margin-bottom:4px}
+.o{color:var(--ok)}.x{color:var(--r)}
+.nav2{margin-top:20px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin:16px 0}
+.score div{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 16px}
+.score b{display:block;font-size:32px;line-height:1.1}
+.hb{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.8em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.hb .t{height:14px;background:var(--line);border-radius:4px;overflow:hidden}
+.hb .t i{display:block;height:100%;background:var(--ink)}
+.hb .t i.lo{background:var(--r)}
+.small{font-size:14px;color:var(--mut)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px 18px}
+.sess{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+.sess .big{font-size:clamp(24px,3.4vw,32px);font-weight:700;line-height:1.15}
+.dots{letter-spacing:2px;color:var(--r);font-size:15px}
+.dots s{text-decoration:none;color:var(--line)}.dots span{letter-spacing:0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 18px}
+.steps button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 12px;min-height:60px;text-align:left;cursor:pointer;line-height:1.3}
+.steps button b{display:block;font-size:15px}
+.steps button span{font-size:13px;color:var(--mut)}
+.steps button[aria-current=true]{border-color:var(--ink)}
+.steps button.done{border-color:var(--ok)}
+.steps button.done span{color:var(--ok)}
+.unit{margin:0 0 10px;font-size:20px}
+details.sec{border:2px solid var(--line);border-radius:12px;margin:0 0 10px;background:var(--card)}
+details.sec summary{list-style:none;cursor:pointer;padding:12px 16px;display:flex;gap:12px;align-items:center;font-weight:600;min-height:48px}
+details.sec summary::-webkit-details-marker{display:none}
+details.sec summary .ck{flex:none;width:24px;height:24px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;font-size:14px}
+details.sec.read{border-color:color-mix(in srgb,var(--ok) 60%,var(--line))}
+details.sec.read summary .ck{background:var(--ok);border-color:var(--ok);color:#fff}
+details.sec ul{margin:0;padding:0 18px 8px 36px}
+details.sec li{margin:6px 0}
+details.sec li b{background:color-mix(in srgb,var(--y) 45%,transparent);padding:0 2px;border-radius:3px;font-weight:700}
+details.sec .foot{padding:0 16px 14px;display:flex;justify-content:flex-end}
+.map{display:grid;grid-template-columns:4.5em repeat(3,minmax(0,1fr));gap:6px;font-size:14px}
+.map div{padding:8px;border-radius:8px;background:var(--card);border:2px solid var(--line);text-align:center}
+.map .h{background:transparent;border:0;font-weight:700}
+.map .d{border-color:var(--ok);color:var(--ok);font-weight:700}
+.map .c{border-color:var(--r);font-weight:700}
+.grid{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.grid button{width:38px;height:38px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:600;cursor:pointer}
+.grid button.done{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid button.cur{outline:3px solid var(--r)}
+.timer{font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
+.timer.low{color:var(--r)}
+.rv{border-top:1px solid var(--line);padding:12px 0}
+.rv p{margin:4px 0}
+.empty{padding:26px;border:2px dashed var(--line);border-radius:12px;text-align:center;color:var(--mut)}
+.note{border-left:5px solid var(--r);padding:10px 14px;background:var(--card);border-radius:0 10px 10px 0;margin:12px 0}
+.scroll{overflow-x:auto}
+footer{padding-bottom:90px!important;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+@media (max-width:560px){.steps button{padding:8px}.steps button b{font-size:14px}}
+@media (prefers-reduced-motion:no-preference){ol.opts button{transition:border-color .15s,background .15s}}
+#memoBtn{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:50;border:0;background:var(--ink);color:#fff;font:700 16px "IBM Plex Sans KR",sans-serif;padding:0 20px;height:52px;border-radius:26px;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;display:flex;align-items:center;gap:8px}
+#memoBtn svg{width:20px;height:20px}
+#memo{position:fixed;z-index:60;right:16px;bottom:80px;width:min(460px,calc(100vw - 32px));height:min(640px,calc(100vh - 110px));background:#fff;border:2px solid var(--ink);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:none;flex-direction:column;overflow:hidden}
+#memo.open{display:flex}
+#memo .mh{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--y);color:var(--yk);cursor:move;touch-action:none;user-select:none}
+#memo .mh b{flex:1;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#memo .mh button{border:0;background:transparent;font:600 14px "IBM Plex Sans KR",sans-serif;min-width:36px;min-height:36px;border-radius:8px;cursor:pointer;color:var(--yk)}
+#memo .mh button[aria-pressed=true]{background:var(--yk);color:var(--y)}
+#memo .mt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 10px;border-bottom:1px solid var(--line)}
+#memo .mt button{border:1.5px solid var(--line);background:#fff;color:var(--ink);font:600 13px "IBM Plex Sans KR",sans-serif;min-height:36px;min-width:36px;padding:0 8px;border-radius:8px;cursor:pointer}
+#memo .mt button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+#memo .mt .sw{width:28px;min-width:28px;height:28px;min-height:28px;padding:0;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--line)}
+#memo .mt .sw[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--ink);background:inherit}
+#memo .mt .sp{flex:1}
+#memo .mb{flex:1;position:relative;min-height:0;background:#fffef8 repeating-linear-gradient(#fffef8 0 31px,#e9e4d2 31px 32px)}
+#memo canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#memo textarea{position:absolute;inset:0;width:100%;height:100%;border:0;resize:none;padding:6px 12px;font:16px/32px "IBM Plex Sans KR",sans-serif;background:transparent;color:var(--ink);outline:none}
+#memo .mf{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+#memo .mf button{border:1.5px solid var(--line);background:#fff;font:600 13px "IBM Plex Sans KR",sans-serif;min-height:34px;padding:0 10px;border-radius:8px;cursor:pointer}
+@media (max-width:600px){#memo{left:8px!important;right:8px!important;top:auto!important;bottom:76px;width:auto;height:52vh}#memo.full{height:calc(100vh - 96px)}}
+#memo.full{width:min(900px,calc(100vw - 32px));height:calc(100vh - 110px)}
+#acct{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:600}
+#acct button{border:2px solid var(--yk);background:transparent;color:var(--yk);font:700 14px "IBM Plex Sans KR",sans-serif;min-height:40px;padding:0 14px;border-radius:20px;cursor:pointer}
+#acct button.pri{background:var(--yk);color:var(--y)}
+.sheet{position:fixed;inset:0;z-index:80;background:rgba(20,20,20,.45);display:none;align-items:center;justify-content:center;padding:16px}
+.sheet.on{display:flex}
+.sheet .in{background:#fff;border-radius:16px;max-width:420px;width:100%;padding:22px 20px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.sheet h2{margin-bottom:8px}
+.sheet .gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:700 16px "IBM Plex Sans KR",sans-serif;min-height:50px;border-radius:12px;cursor:pointer;margin:14px 0 8px}
+.sheet .gbtn svg{width:20px;height:20px}
+.sheet .lnk{width:100%;border:0;background:transparent;color:var(--mut);font:600 15px "IBM Plex Sans KR",sans-serif;min-height:44px;cursor:pointer;text-decoration:underline}
+.sheet .msg{color:var(--r);font-size:14px;min-height:1em;margin:4px 0}
+.env{background:var(--card);border-left:5px solid var(--r);padding:10px 12px;border-radius:0 10px 10px 0;font-size:14px;margin:8px 0}
+.hide{display:none!important}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;z-index:90;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100vw - 32px)}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div>
+   <h1>가스기능장 필기</h1>
+   <p>하루 한 시간 이론 · 실전 모의고사 · 오답노트</p>
+  </div>
+  <div id="acct"></div>
+  <div class="facts">
+   <span><b>60</b>문항 4지선다</span>
+   <span><b>60분</b>시험시간</span>
+   <span><b>60점</b>이상 합격</span>
+  </div>
+ </div>
+</header>
+<nav role="tablist">
+ <button role="tab" id="t-study" aria-selected="true">오늘 공부</button>
+ <button role="tab" id="t-exam" aria-selected="false">실전 시험</button>
+ <button role="tab" id="t-wrong" aria-selected="false">오답노트</button>
+ <button role="tab" id="t-map" aria-selected="false">진도</button>
+</nav>
+<main class="band"><div class="wrap" id="app"><p>문제와 이론을 불러오는 중입니다…</p></div></main>
+<footer class="band"><div class="wrap">
+ <p>이론 요약과 문제는 가스기능장 출제 범위(가스이론, 가스의 제조 및 설비, 가스안전관리 및 공업경영)를 바탕으로 새로 만든 학습 자료이며 실제 기출문제가 아닙니다. 법령 수치는 개정될 수 있으니 시험 전 Q-net 출제기준과 최신 KGS 코드로 확인하세요. 이상한 문제는 ‘문제 신고’를 눌러 두면 다음에 고칠 수 있습니다.</p>
+ <p id="sync">진도는 이 브라우저에 저장됩니다.</p>
+ <p>버전 12.17-1</p>
+</div></footer>
+<div class="sheet" id="loginM" role="dialog" aria-modal="true" aria-labelledby="loginT"><div class="in">
+ <h2 id="loginT">로그인</h2>
+ <p>Google로 로그인하면 진도·오답노트·메모가 계정에 저장돼서 휴대폰과 컴퓨터에서 이어서 공부할 수 있어요.</p>
+ <div class="env hide" id="envNote"></div>
+ <button class="gbtn" id="googleBtn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Google로 계속하기</button>
+ <p class="msg" id="loginMsg" role="alert"></p>
+ <button class="lnk" id="guestBtn">로그인 없이 이 기기에서만 쓰기</button>
+</div></div>
+<div class="sheet" id="migM" role="dialog" aria-modal="true" aria-labelledby="migT"><div class="in">
+ <h2 id="migT">이 기기 기록을 옮길까요?</h2>
+ <p id="migTxt"></p>
+ <div class="row" style="margin-top:14px"><button class="btn pri" id="migYes">계정으로 옮기기</button><button class="btn" id="migNo">그대로 두기</button></div>
+</div></div>
+<div id="toast" role="status"></div>
+<button id="memoBtn" aria-expanded="false" aria-controls="memo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/><path d="M14 6l3 3"/></svg>메모</button>
+<section id="memo" role="dialog" aria-label="메모장">
+ <div class="mh" id="memoHead"><b id="memoTitle">메모</b>
+  <button id="mPen" aria-pressed="true">손글씨</button><button id="mType" aria-pressed="false">타이핑</button>
+  <button id="mFull" aria-label="메모 크게 보기" aria-pressed="false">⤢</button><button id="mClose" aria-label="메모 닫기">✕</button></div>
+ <div class="mt" id="mTools">
+  <button id="tPen" aria-pressed="true">펜</button><button id="tHi" aria-pressed="false">형광펜</button><button id="tEr" aria-pressed="false">지우개</button>
+  <button class="sw" data-c="#141414" style="background:#141414" aria-label="검정" aria-pressed="true"></button>
+  <button class="sw" data-c="#d7261b" style="background:#d7261b" aria-label="빨강" aria-pressed="false"></button>
+  <button class="sw" data-c="#1d4ed8" style="background:#1d4ed8" aria-label="파랑" aria-pressed="false"></button>
+  <button id="tW" aria-label="펜 굵기">가늘게</button>
+  <span class="sp"></span><button id="tUndo" aria-label="되돌리기">↶</button><button id="tRedo" aria-label="다시 실행">↷</button>
+ </div>
+ <div class="mb"><canvas id="mCv"></canvas><textarea id="mTx" placeholder="여기에 타이핑하세요" hidden></textarea></div>
+ <div class="mf"><button id="mPrev">‹ 이전</button><span id="mPage">1 / 1쪽</span><button id="mNext">다음 ›</button><button id="mClear">이 쪽 지우기</button></div>
+</section>
+<script src="config.js"></script>
+<script>
+{
+const SUB={A:'가스이론',B:'가스의 제조 및 설비',C:'가스안전관리·공업경영'};
+const SUBN={A:'1과목',B:'2과목',C:'3과목'};
+const CHECK_N=20,REVIEW_N=15,EXAM_N=60,UNLOCK=20,PASS=80;
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rich=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const N=['①','②','③','④'];
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+
+let D=null,QM={},UM={};
+let P=null,view='study',ex=null,drill=null,timer=null;
+const blank=()=>({upd:0,unlocked:EXAM_N,exams:[],wrong:{},star:{},flag:{},sIdx:0,round:1,cur:null,log:[]});
+// ── 저장: 이 기기(localStorage, 키 앞에 gm.) + 로그인하면 Firestore gasUsers/{uid}
+const lsGet=k=>{try{return JSON.parse(localStorage.getItem('gm.'+k)||'null')}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem('gm.'+k,JSON.stringify(v))}catch(e){}};
+let OWN='guest',USER=null,fb=null,unsub=null,saveT=null,pendingRemote=null;
+const loadLocal=()=>lsGet('p.'+OWN);
+const syncTxt=t=>{document.getElementById('sync').textContent=t};
+function save(){
+ P.upd=Date.now();lsSet('p.'+OWN,P);
+ if(USER&&fb){const uid=USER.uid,snap=JSON.stringify(P),upd=P.upd;clearTimeout(saveT);saveT=setTimeout(()=>{
+  fb.F.setDoc(fb.F.doc(fb.db,'gasUsers',uid),{p:snap,upd},{merge:true}).then(()=>syncTxt('진도가 Google 계정에 저장됐어요.'))
+   .catch(e=>{console.error(e);syncTxt('서버 저장 실패('+((e&&e.code)||'오류')+'). 이 기기에는 저장됐어요.')})},1200)}
+}
+const toast=t=>{const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)};
+
+// ── 세션(하루 할당량) 구성
+// 15개 = 중요도 5→1 × 과목 A,B,C. 각 세션: 해당 과목·중요도의 2개 단원 이론 + 확인문제 + (2번째 세션부터) 같은 과목 복습
+const sessInfo=i=>({s:'ABC'[i%3],lv:5-Math.floor(i/3)});
+function buildSession(){
+ const {s,lv}=sessInfo(P.sIdx);
+ const us=D.units.filter(u=>u.s===s&&u.lv===lv);
+ const ids=D.q.filter(q=>us.some(u=>u.id===q.u)).map(q=>q.id);
+ const check=shuffle(ids).slice(0,CHECK_N);
+ // 복습: 같은 과목의 앞선 중요도(2바퀴째부터는 전 범위) 중 틀린 문제 → 암기 문제
+ const prevU=D.units.filter(u=>u.s===s&&(u.lv>lv||(P.round>1&&u.lv!==lv))).map(u=>u.id);
+ const pool=D.q.filter(q=>prevU.includes(q.u));
+ const w=shuffle(pool.filter(q=>P.wrong[q.id])).sort((a,b)=>P.wrong[b.id]-P.wrong[a.id]).map(q=>q.id);
+ const m=shuffle(pool.filter(q=>!P.wrong[q.id]&&(q.m||P.star[q.id]))).sort((a,b)=>(P.star[b.id]?1:0)-(P.star[a.id]?1:0)).map(q=>q.id);
+ const review=w.concat(m).slice(0,REVIEW_N);
+ P.cur={idx:P.sIdx,round:P.round,start:today(),units:us.map(u=>u.id),secs:{},check,ca:{},review,ra:{},step:0,ord:{}};
+ save();
+}
+const secKeys=()=>P.cur.units.flatMap(u=>UM[u].sec.map((x,i)=>u+':'+i));
+function progress(){
+ const c=P.cur,sk=secKeys();
+ const r=sk.filter(k=>c.secs[k]).length,a=c.check.filter(i=>c.ca[i]!==undefined).length,b=c.review.filter(i=>c.ra[i]!==undefined).length;
+ return {r,rt:sk.length,a,at:c.check.length,b,bt:c.review.length,done:r===sk.length&&a===c.check.length&&b===c.review.length};
+}
+const estMin=()=>{const c=P.cur;const ch=c.units.reduce((t,u)=>t+JSON.stringify(UM[u].sec).length,0);return Math.round(ch/60+(c.check.length+c.review.length)*0.75)};
+
+function tabs(){for(const v of ['study','exam','wrong','map'])document.getElementById('t-'+v).setAttribute('aria-selected',view===v)}
+function go(v){view=v;drill=null;if(v!=='exam'){clearInterval(timer);ex=null}tabs();render()}
+for(const v of ['study','exam','wrong','map'])document.getElementById('t-'+v).onclick=()=>go(v);
+
+// ── 문제 한 개 그리기(즉시 채점형). ord: 보기 순서 저장
+function getOrd(id,store){if(!store[id])store[id]=shuffle([0,1,2,3]);return store[id]}
+function qBlock(id,ord,pick,onPick,head){
+ const q=QM[id],ans=ord.indexOf(0),shown=pick!==undefined&&pick!==null;
+ return `${head||''}<p class="q">${esc(q.q)}</p><ol class="opts">${ord.map((o,k)=>{let c='';if(shown){if(k===ans)c='good';else if(k===pick)c='bad'}
+  return `<li><button data-k="${k}" class="${c}" ${shown?'aria-disabled="true"':''}><span class="n">${k+1}</span><span>${esc(q.o[o])}</span></button></li>`}).join('')}</ol>
+ ${shown?`<div class="exp"><b class="v ${pick===ans?'o':'x'}">${pick===ans?'정답입니다.':'오답 — 정답은 '+N[ans]+'번'}</b>${esc(q.e)}</div>`:''}
+ <div class="tools"><button class="btn sm" data-star="${id}" aria-pressed="${!!P.star[id]}">${P.star[id]?'암기 표시됨':'암기 표시'}</button><button class="btn sm" data-flag="${id}">${P.flag[id]?'신고함':'문제 신고'}</button></div>`;
+}
+function bindQ(onPick){
+ app.querySelectorAll('ol.opts button').forEach(b=>{if(!b.hasAttribute('aria-disabled'))b.onclick=()=>onPick(+b.dataset.k)});
+ app.querySelectorAll('[data-star]').forEach(b=>b.onclick=()=>{const i=b.dataset.star;if(P.star[i])delete P.star[i];else P.star[i]=1;save();b.textContent=P.star[i]?'암기 표시됨':'암기 표시';b.setAttribute('aria-pressed',!!P.star[i])});
+ app.querySelectorAll('[data-flag]').forEach(b=>b.onclick=()=>{P.flag[b.dataset.flag]=today();save();b.textContent='신고함'});
+}
+function mark(id,ok,clear){if(ok){if(clear)delete P.wrong[id]}else P.wrong[id]=(P.wrong[id]||0)+1}
+
+// ── 오늘 공부
+function study(){
+ if(!P.cur||P.cur.idx!==P.sIdx||P.cur.round!==P.round)buildSession();
+ const c=P.cur,{s,lv}=sessInfo(c.idx),pg=progress();
+ const dots='●'.repeat(lv)+'<s>'+'●'.repeat(5-lv)+'</s>';
+ let h=`<div class="sess"><div><div class="small">${P.round}바퀴째 · ${c.idx+1} / 15번째 할당량</div><div class="big">${SUBN[s]} ${esc(SUB[s])}</div><div class="dots" aria-label="중요도 ${lv}단계">${dots} <span class="small">중요도 ${lv}단계</span></div></div>
+ <div class="small">약 1시간 분량 · 날짜와 상관없이<br>이 할당량을 끝내야 다음으로 넘어갑니다</div></div>
+ <div class="steps">
+  <button data-st="0" aria-current="${c.step===0}" class="${pg.r===pg.rt?'done':''}"><b>1 이론 읽기</b><span>${pg.r} / ${pg.rt} 항목</span></button>
+  <button data-st="1" aria-current="${c.step===1}" class="${pg.a===pg.at?'done':''}"><b>2 확인문제</b><span>${pg.a} / ${pg.at}</span></button>
+  <button data-st="2" aria-current="${c.step===2}" class="${pg.b===pg.bt?'done':''}"><b>3 복습</b><span>${pg.bt?pg.b+' / '+pg.bt:'이번엔 없음'}</span></button>
+ </div>`;
+ if(pg.done){
+  const ok=c.check.filter(i=>c.ca[i]===c.ord[i].indexOf(0)).length+c.review.filter(i=>c.ra[i]===c.ord[i].indexOf(0)).length,tot=pg.at+pg.bt;
+  h+=`<div class="card"><h2>오늘 할당량을 끝냈어요</h2><p>문제 ${tot}개 중 ${ok}개를 맞혔습니다. 틀린 문제는 오답노트에 들어갔고, 같은 과목 다음 할당량의 복습에 다시 나옵니다.</p>
+  <div class="row"><button class="btn pri" id="next">다음 할당량으로</button><button class="btn" id="toexam">실전 시험 보기</button></div></div>`;
+  app.innerHTML=h;bindSteps();
+  document.getElementById('next').onclick=()=>{P.log.push({i:c.idx,r:c.round,d:today(),ok,tot});P.sIdx++;if(P.sIdx>=15){P.sIdx=0;P.round++}P.cur=null;save();render();window.scrollTo(0,0)};
+  document.getElementById('toexam').onclick=()=>go('exam');
+  return;
+ }
+ if(c.step===0){
+  h+=c.units.map(u=>{const U=UM[u];return `<h3 class="unit">${esc(U.t)}</h3>`+U.sec.map((x,i)=>{const k=u+':'+i,rd=!!c.secs[k];
+   return `<details class="sec ${rd?'read':''}" ${rd?'':'open'}><summary><span class="ck" aria-hidden="true">${rd?'✓':''}</span><span>${esc(x.h)}</span></summary><ul>${x.b.map(t=>`<li>${rich(t)}</li>`).join('')}</ul>
+   <div class="foot"><button class="btn sm ${rd?'':'pri'}" data-read="${k}">${rd?'다시 읽기로 표시':'다 읽었어요'}</button></div></details>`}).join('')}).join('');
+  h+=`<div class="nav2"><span class="small">노란 배경은 꼭 외울 내용입니다.</span><button class="btn pri" id="gochk" ${pg.r===pg.rt?'':'disabled'}>확인문제로</button></div>`;
+  app.innerHTML=h;bindSteps();
+  app.querySelectorAll('[data-read]').forEach(b=>b.onclick=()=>{const k=b.dataset.read;if(c.secs[k])delete c.secs[k];else c.secs[k]=1;save();const y=window.scrollY;study();window.scrollTo(0,y)});
+  document.getElementById('gochk').onclick=()=>{c.step=1;save();render();window.scrollTo(0,0)};
+  return;
+ }
+ const list=c.step===1?c.check:c.review,store=c.step===1?c.ca:c.ra;
+ if(!list.length){h+=`<div class="empty">이번 할당량은 복습할 문제가 없습니다. 두 번째 할당량부터 같은 과목의 틀린 문제와 암기 문제가 여기에 나옵니다.</div>`;app.innerHTML=h;bindSteps();return}
+ let i=list.findIndex(id=>store[id]===undefined);if(c.view!==undefined&&c.view<list.length&&c.viewStep===c.step)i=c.view;if(i<0)i=list.length-1;
+ const id=list[i],ord=getOrd(id,c.ord),pick=store[id];
+ h+=qBlock(id,ord,pick,null,`<div class="meta"><span>${c.step===1?'확인문제':'복습'} · ${esc(UM[QM[id].u].t)}${c.step===2&&P.wrong[id]?' · 틀린 문제':''}</span><span>${i+1} / ${list.length}</span></div><div class="bar"><i style="width:${(i+1)/list.length*100}%"></i></div>`);
+ const answered=pick!==undefined;
+ h+=`<div class="nav2"><button class="btn" id="prev" ${i?'':'disabled'}>이전</button>${answered?`<button class="btn pri" id="nx">${i+1<list.length?'다음 문제':(c.step===1&&c.review.length?'복습으로':'마무리')}</button>`:''}</div>`;
+ app.innerHTML=h;bindSteps();
+ bindQ(k=>{store[id]=k;mark(id,k===ord.indexOf(0),c.step===2);c.view=i;c.viewStep=c.step;save();study();document.getElementById('nx')?.focus()});
+ document.getElementById('prev').onclick=()=>{c.view=i-1;c.viewStep=c.step;study()};
+ const nx=document.getElementById('nx');if(nx)nx.onclick=()=>{if(i+1<list.length){c.view=i+1;c.viewStep=c.step}else{delete c.view;if(c.step===1&&c.review.length)c.step=2}save();study();window.scrollTo(0,0)};
+}
+function bindSteps(){app.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{P.cur.step=+b.dataset.st;delete P.cur.view;save();render();window.scrollTo(0,0)})}
+
+// ── 실전 시험(60문제, 80점 이상이면 새 문제 20개 해금)
+function examHome(){
+ const tot=D.order.length,un=Math.min(P.unlocked,tot),last=P.exams.slice(-8);
+ app.innerHTML=`<h2>실전 시험</h2>
+ <div class="score"><div>열린 문제<b>${un} / ${tot}</b></div><div>최근 점수<b class="${last.length&&last[last.length-1].sc>=PASS?'o':''}">${last.length?last[last.length-1].sc+'점':'—'}</b></div><div>해금 조건<b>${PASS}점↑</b></div></div>
+ <div class="bar"><i style="width:${un/tot*100}%"></i></div>
+ <p>열린 문제 안에서 ${EXAM_N}문제를 무작위로 60분 동안 풉니다. ${PASS}점을 넘으면 새 문제 ${UNLOCK}개가 열리고, 다음 시험에는 새로 열린 문제가 모두 들어갑니다. 문제는 이론과 같은 순서로 중요도 높은 것부터 열립니다.</p>
+ ${un>=tot?`<div class="note">${tot}문제가 모두 열렸습니다. 새 문제를 더 넣고 싶으면 Claude에게 문제 추가를 요청하세요.</div>`:''}
+ <div class="row" style="margin:14px 0"><button class="btn pri" id="go">시험 시작</button></div>
+ ${last.length?`<h3>최근 시험</h3>`+last.map(h=>`<div class="hb"><span>${esc(h.d)} · ${h.n}문제</span><span class="t"><i class="${h.sc<PASS?'lo':''}" style="width:${h.sc}%"></i></span><span>${h.sc}점${h.up?' ↑':''}</span></div>`).join('')+`<p class="small">↑ 표시는 새 문제가 열린 시험입니다. 빨간 막대는 ${PASS}점 미만.</p>`:''}`;
+ document.getElementById('go').onclick=startExam;
+}
+function startExam(){
+ const un=D.order.slice(0,Math.min(P.unlocked,D.order.length));
+ let pick;
+ if(un.length<=EXAM_N)pick=shuffle(un);
+ else{const fresh=un.slice(-UNLOCK),rest=un.slice(0,-UNLOCK);const w=shuffle(rest.filter(i=>P.wrong[i])).slice(0,Math.floor((EXAM_N-UNLOCK)/2));const others=shuffle(rest.filter(i=>!w.includes(i))).slice(0,EXAM_N-UNLOCK-w.length);pick=fresh.concat(w,others)}
+ pick=pick.slice(0,EXAM_N).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).map(id=>({id,ord:shuffle([0,1,2,3]),pick:null}));
+ pick.sort((a,b)=>a.id[0].localeCompare(b.id[0]));
+ ex={items:pick,i:0,end:Date.now()+pick.length*60000};
+ clearInterval(timer);timer=setInterval(tick,1000);render();
+}
+function tick(){
+ if(!ex)return clearInterval(timer);
+ const el=document.getElementById('clock'),left=Math.max(0,ex.end-Date.now()),m=Math.floor(left/60000),s=Math.floor(left%60000/1000);
+ if(el){el.textContent=`남은 시간 ${m}:${String(s).padStart(2,'0')}`;el.classList.toggle('low',left<300000)}
+ if(left<=0){clearInterval(timer);examEnd()}
+}
+function examQ(){
+ const it=ex.items[ex.i],n=ex.items.length,q=QM[it.id],done=ex.items.filter(x=>x.pick!==null).length;
+ app.innerHTML=`<div class="meta"><span class="timer" id="clock"></span><span>답한 문제 ${done} / ${n}</span></div>
+ <div class="meta"><span>${esc(SUB[q.u[0]])}</span><span>${ex.i+1} / ${n}</span></div><div class="bar"><i style="width:${(ex.i+1)/n*100}%"></i></div>
+ <p class="q">${ex.i+1}. ${esc(q.q)}</p>
+ <ol class="opts">${it.ord.map((o,k)=>`<li><button data-k="${k}" class="${it.pick===k?'sel':''}" aria-pressed="${it.pick===k}"><span class="n">${k+1}</span><span>${esc(q.o[o])}</span></button></li>`).join('')}</ol>
+ <div class="nav2"><button class="btn" id="prev" ${ex.i?'':'disabled'}>이전</button><button class="btn" id="submit">제출하고 채점</button><button class="btn pri" id="next" ${ex.i+1<n?'':'disabled'}>다음</button></div>
+ <div class="grid" aria-label="문제 이동">${ex.items.map((x,j)=>`<button data-j="${j}" class="${x.pick!==null?'done':''} ${j===ex.i?'cur':''}" aria-label="${j+1}번">${j+1}</button>`).join('')}</div>`;
+ tick();
+ app.querySelectorAll('ol.opts button').forEach(b=>b.onclick=()=>{it.pick=+b.dataset.k;if(ex.i+1<n)ex.i++;examQ()});
+ app.querySelectorAll('.grid button').forEach(b=>b.onclick=()=>{ex.i=+b.dataset.j;examQ()});
+ document.getElementById('prev').onclick=()=>{ex.i--;examQ()};
+ document.getElementById('next').onclick=()=>{ex.i++;examQ()};
+ const sb=document.getElementById('submit');
+ sb.onclick=()=>{const left=n-ex.items.filter(x=>x.pick!==null).length;if(left&&sb.dataset.c!=='1'){sb.dataset.c='1';sb.textContent=`안 푼 ${left}문제 있음 — 그래도 제출`;return}examEnd()};
+}
+function examEnd(){
+ clearInterval(timer);
+ const items=ex.items,n=items.length,okf=x=>x.pick===x.ord.indexOf(0),ok=items.filter(okf).length,sc=Math.round(ok/n*100);
+ items.forEach(x=>mark(x.id,okf(x),false));
+ const tot=D.order.length;let up=0;
+ if(sc>=PASS&&P.unlocked<tot){up=Math.min(UNLOCK,tot-P.unlocked);P.unlocked+=up}
+ P.exams.push({d:today(),sc,n,up});P.exams=P.exams.slice(-50);save();
+ const bySub=['A','B','C'].map(s=>{const a=items.filter(x=>x.id[0]===s);return {s,t:a.length,o:a.filter(okf).length}}).filter(x=>x.t);
+ app.innerHTML=`<h2>${sc>=PASS?(up?`${PASS}점 통과 — 새 문제 ${up}개가 열렸어요`:`${PASS}점 통과`):sc>=60?'합격선(60점)은 넘었어요':'합격선 미달'}</h2>
+ <div class="score"><div>점수<b class="${sc>=60?'o':'x'}">${sc}점</b></div><div>맞힌 문제<b>${ok} / ${n}</b></div><div>열린 문제<b>${Math.min(P.unlocked,tot)}</b></div></div>
+ ${sc<PASS?`<p>${PASS}점을 넘으면 새 문제 ${UNLOCK}개가 열립니다. 틀린 문제는 오답노트에 들어갔어요.</p>`:''}
+ <h3>과목별 정답률</h3>
+ ${bySub.map(x=>{const p=Math.round(x.o/x.t*100);return `<div class="hb"><span>${esc(SUB[x.s])}</span><span class="t"><i class="${p<40?'lo':''}" style="width:${p}%"></i></span><span>${p}%</span></div>`}).join('')}
+ <div class="row" style="margin:18px 0"><button class="btn pri" id="again">새 시험</button><button class="btn" id="towrong">오답노트</button></div>
+ <h3>문제별 풀이</h3>
+ ${items.map((x,j)=>{const q=QM[x.id],a=x.ord.indexOf(0);return `<div class="rv"><p><b class="${okf(x)?'o':'x'}">${okf(x)?'O':'X'}</b> ${j+1}. ${esc(q.q)}</p><p class="small">정답 ${N[a]} ${esc(q.o[0])}${okf(x)?'':` · 내 답 ${x.pick===null?'없음':N[x.pick]+' '+esc(q.o[x.ord[x.pick]])}`}</p>${okf(x)?'':`<p class="small">${esc(q.e)}</p>`}</div>`}).join('')}`;
+ ex=null;window.scrollTo(0,0);
+ document.getElementById('again').onclick=()=>go('exam');
+ document.getElementById('towrong').onclick=()=>go('wrong');
+}
+
+// ── 오답노트
+function wrongView(){
+ if(drill)return drillQ();
+ const ids=Object.keys(P.wrong).filter(i=>QM[i]).sort((a,b)=>P.wrong[b]-P.wrong[a]);
+ const stars=Object.keys(P.star).filter(i=>QM[i]&&!P.wrong[i]);
+ if(!ids.length&&!stars.length){app.innerHTML=`<h2>오답노트</h2><div class="empty">아직 틀린 문제가 없습니다.<br>확인문제·복습·실전 시험에서 틀린 문제가 여기에 모입니다.</div>`;return}
+ app.innerHTML=`<h2>오답노트 · ${ids.length}문제</h2>
+ <div class="row" style="margin-bottom:10px">${ids.length?'<button class="btn pri" id="redo">오답만 다시 풀기</button>':''}${stars.length?`<button class="btn" id="redostar">암기 표시 ${stars.length}문제 풀기</button>`:''}</div>
+ <p class="small">오답노트나 복습에서 다시 맞히면 노트에서 빠집니다. 많이 틀린 순서입니다.</p>
+ ${ids.map(i=>{const q=QM[i];return `<div class="rv"><p><b class="x">${P.wrong[i]}회</b> · <span class="small">${esc(UM[q.u].t)}</span><br>${esc(q.q)}</p><p class="small">정답: ${esc(q.o[0])}</p><p class="small">${esc(q.e)}</p></div>`}).join('')}`;
+ const r=document.getElementById('redo');if(r)r.onclick=()=>{drill={list:shuffle(ids),i:0,ord:{},ans:{}};render()};
+ const rs=document.getElementById('redostar');if(rs)rs.onclick=()=>{drill={list:shuffle(stars),i:0,ord:{},ans:{}};render()};
+}
+function drillQ(){
+ const d=drill;if(d.i>=d.list.length){const ok=d.list.filter(i=>d.ans[i]===d.ord[i].indexOf(0)).length;app.innerHTML=`<h2>다시 풀기 결과</h2><div class="score"><div>맞힘<b>${ok} / ${d.list.length}</b></div></div><button class="btn pri" id="bk">오답노트로</button>`;document.getElementById('bk').onclick=()=>go('wrong');return}
+ const id=d.list[d.i],ord=getOrd(id,d.ord),pick=d.ans[id];
+ app.innerHTML=qBlock(id,ord,pick,null,`<div class="meta"><span>${esc(UM[QM[id].u].t)}</span><span>${d.i+1} / ${d.list.length}</span></div><div class="bar"><i style="width:${(d.i+1)/d.list.length*100}%"></i></div>`)+
+ `<div class="nav2"><button class="btn" id="quit">그만 풀기</button>${pick!==undefined?`<button class="btn pri" id="nx">다음</button>`:''}</div>`;
+ bindQ(k=>{d.ans[id]=k;mark(id,k===ord.indexOf(0),true);save();drillQ();document.getElementById('nx')?.focus()});
+ document.getElementById('quit').onclick=()=>go('wrong');
+ const nx=document.getElementById('nx');if(nx)nx.onclick=()=>{d.i++;drillQ();window.scrollTo(0,0)};
+}
+
+// ── 진도
+function mapView(){
+ const cell=(s,lv)=>{const i=(5-lv)*3+'ABC'.indexOf(s);const done=i<P.sIdx,cur=i===P.sIdx;const us=D.units.filter(u=>u.s===s&&u.lv===lv).map(u=>u.t).join(' · ');
+  return `<div class="${done?'d':cur?'c':''}" title="${esc(us)}">${done?'완료':cur?'지금':''}<br><span class="small">${esc(us)}</span></div>`};
+ const ex2=P.exams.slice(-10);
+ app.innerHTML=`<h2>진도 · ${P.round}바퀴째 ${P.sIdx} / 15</h2>
+ <p>중요도 5단계부터 세 과목을 한 바퀴 돌고, 한 단계씩 내려갑니다. 각 칸이 하루 한 시간 할당량입니다.</p>
+ <div class="scroll"><div class="map"><div class="h"></div><div class="h">1과목</div><div class="h">2과목</div><div class="h">3과목</div>
+ ${[5,4,3,2,1].map(lv=>`<div class="h">중요도 ${lv}</div>`+['A','B','C'].map(s=>cell(s,lv)).join('')).join('')}</div></div>
+ <div class="score"><div>끝낸 할당량<b>${P.log.length}</b></div><div>열린 시험 문제<b>${Math.min(P.unlocked,D.order.length)}</b></div><div>오답노트<b>${Object.keys(P.wrong).length}</b></div></div>
+ ${P.log.length?'<h3>최근 공부 기록</h3>'+P.log.slice(-8).reverse().map(l=>{const {s,lv}=sessInfo(l.i);const p=Math.round(l.ok/Math.max(1,l.tot)*100);return `<div class="hb"><span>${esc(l.d)} · ${SUBN[s]} ${lv}단계</span><span class="t"><i class="${p<60?'lo':''}" style="width:${p}%"></i></span><span>${p}%</span></div>`}).join(''):''}
+ ${Object.keys(P.flag).length?`<p class="small">신고한 문제 ${Object.keys(P.flag).length}개: Claude에게 ‘신고한 문제 고쳐줘’라고 하면 확인합니다.</p>`:''}
+ <h3>처음부터 다시</h3><p class="small">진도, 시험 기록, 오답노트를 모두 지웁니다.</p><button class="btn" id="reset">전체 초기화</button>`;
+ const rb=document.getElementById('reset');rb.onclick=()=>{if(rb.dataset.c!=='1'){rb.dataset.c='1';rb.textContent='한 번 더 누르면 모두 지웁니다';return}P=blank();save();render()};
+}
+
+function render(){
+ if(!D)return;
+ if(pendingRemote&&!ex&&!drill){P=pendingRemote;pendingRemote=null}
+ if(view==='study')study();
+ else if(view==='exam')ex?examQ():examHome();
+ else if(view==='wrong')wrongView();
+ else mapView();
+}
+document.addEventListener('keydown',e=>{
+ if(['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;
+ if(['1','2','3','4'].includes(e.key)){const b=app.querySelector(`ol.opts button[data-k="${+e.key-1}"]`);if(b&&!b.hasAttribute('aria-disabled'))b.click()}
+ if(e.key==='Enter'){const n=document.getElementById('nx');if(n&&document.activeElement!==n){e.preventDefault();n.click()}}
+});
+
+// ── Google 로그인 (Firebase)
+const CFG=window.GM_FIREBASE_CONFIG;
+const FB='https://www.gstatic.com/firebasejs/13.3.0/';
+const fbReady=(async()=>{if(!CFG||!CFG.apiKey||/여기/.test(CFG.apiKey))return null;try{
+ const [{initializeApp},A,F]=await Promise.all([import(FB+'firebase-app.js'),import(FB+'firebase-auth.js'),import(FB+'firebase-firestore.js')]);
+ const fapp=initializeApp(CFG);fb={A,F,auth:A.getAuth(fapp),db:F.getFirestore(fapp)};return fb}
+ catch(e){console.error('Firebase 초기화 실패',e);return null}})();
+const $$=id=>document.getElementById(id);
+const IS_STANDALONE=!!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
+const IS_INAPP=/KAKAOTALK|Instagram|FBAN|FBAV|NAVER\(|Line\/|DaumApps|everytimeApp|Twitter/i.test(navigator.userAgent);
+function envNote(){const n=$$('envNote');
+ if(IS_STANDALONE)n.innerHTML='지금은 <b>홈 화면 웹 앱</b>으로 열려 있어서 Google 로그인이 안 돼요. Safari에서 <b>'+esc(location.origin+location.pathname)+'</b> 을 열어 로그인해 주세요. 홈 화면에 다시 추가할 때 <b>‘웹 앱으로 열기’를 끄면</b> 아이콘으로도 로그인할 수 있어요.';
+ else if(IS_INAPP)n.innerHTML='카카오톡·인스타그램 같은 <b>앱 속 브라우저</b>에서는 Google 로그인이 안 돼요. 오른쪽 위 메뉴에서 <b>Safari(기본 브라우저)로 열기</b>를 눌러 주세요.';
+ else n.textContent='';n.classList.toggle('hide',!n.textContent)}
+const openSheet=id=>$$(id).classList.add('on'),closeSheet=id=>$$(id).classList.remove('on');
+function acct(){const a=$$('acct');
+ if(USER){a.innerHTML=`<span>${esc(USER.displayName||USER.email||'내 계정')}</span><button id="outBtn">로그아웃</button>`;$$('outBtn').onclick=signOut}
+ else{a.innerHTML='<button class="pri" id="inBtn">로그인</button><span>이 기기에만 저장 중</span>';$$('inBtn').onclick=()=>{$$('loginMsg').textContent='';envNote();openSheet('loginM')}}}
+const progressOf=p=>p?((p.round||1)-1)*15+(p.sIdx||0)+(p.log||[]).length/100+(p.exams||[]).length/1000+Object.keys(p.wrong||{}).length/1e5+(p.cur?(Object.keys(p.cur.secs||{}).length+Object.keys(p.cur.ca||{}).length+Object.keys(p.cur.ra||{}).length)/1e7:0):0;
+const hasProgress=p=>progressOf(p)>0||!!(p&&(Object.keys(p.star||{}).length||(p.unlocked||EXAM_N)>EXAM_N));
+// 두 기록 합치기: 더 많이 진행한 쪽을 바탕으로, 오답·암기·신고 표시는 모두 남김
+function mergeP(a,b){if(!a)return b;if(!b)return a;const base=JSON.parse(JSON.stringify(progressOf(a)>=progressOf(b)?a:b)),o=progressOf(a)>=progressOf(b)?b:a;
+ base.wrong=base.wrong||{};base.star=base.star||{};base.flag=base.flag||{};
+ for(const k in o.wrong||{})base.wrong[k]=Math.max(base.wrong[k]||0,o.wrong[k]);
+ Object.assign(base.star,o.star||{});Object.assign(base.flag,o.flag||{});base.unlocked=Math.max(base.unlocked||EXAM_N,o.unlocked||EXAM_N);
+ if((o.exams||[]).length>(base.exams||[]).length)base.exams=o.exams;return base}
+let entering=false;
+async function enterUser(u){if(entering)return;entering=true;
+ try{USER=u;OWN=u.uid;let local=lsGet('p.'+OWN),remote=null;
+  try{const sn=await fb.F.getDoc(fb.F.doc(fb.db,'gasUsers',u.uid));if(sn.exists()&&sn.data().p)remote=JSON.parse(sn.data().p)}catch(e){console.error(e)}
+  const cur=(remote&&local)?((remote.upd||0)>=(local.upd||0)?remote:local):(remote||local);
+  P=Object.assign(blank(),cur||{});ex=null;drill=null;clearInterval(timer);
+  lsSet('choice','google');acct();closeSheet('loginM');render();
+  if(cur!==remote)save();
+  toast(remote?'계정 기록을 불러왔어요':'로그인했어요. 이제 계정에 저장돼요');
+  syncTxt('진도·오답노트·메모가 Google 계정에 저장돼요.');
+  askMove(u.uid);
+  if(unsub)unsub();
+  unsub=fb.F.onSnapshot(fb.F.doc(fb.db,'gasUsers',u.uid),sn=>{if(sn.metadata.hasPendingWrites||!sn.exists())return;const d=sn.data();if(!d.p||!USER||USER.uid!==u.uid)return;
+   if((d.upd||0)>(P.upd||0)){const np=Object.assign(blank(),JSON.parse(d.p));lsSet('p.'+OWN,np);if(ex||drill){pendingRemote=np}else{P=np;render();toast('다른 기기에서 한 공부를 반영했어요')}}},e=>console.error(e));
+ }finally{entering=false}}
+// 같은 브라우저의 로그인 전 기록을 계정으로 옮기기 (계정마다 한 번만 물어봄)
+function askMove(uid){if(lsGet('moved.'+uid))return;const g=lsGet('p.guest');if(!hasProgress(g))return;
+ const done=v=>{lsSet('moved.'+uid,v);closeSheet('migM')};
+ {const n=((g.round||1)-1)*15+(g.sIdx||0),w=Object.keys(g.wrong||{}).length,parts=[];if(n)parts.push(`할당량 ${n}개 완료`);if(w)parts.push(`오답노트 ${w}문제`);if(!parts.length)parts.push('진행 중인 할당량');
+ $$('migTxt').textContent=`로그인하기 전에 이 기기에서 공부한 기록(${parts.join(', ')})이 있어요. 옮기면 계정 기록과 합쳐서 더 많이 진행한 쪽 진도를 남기고, 오답·암기 표시는 모두 합쳐요.`}
+ openSheet('migM');
+ $$('migYes').onclick=()=>{if(!USER||USER.uid!==uid){closeSheet('migM');return}P=Object.assign(blank(),mergeP(P,g));save();render();done('moved');toast('이 기기 기록을 계정으로 옮겼어요')};
+ $$('migNo').onclick=()=>{done('declined');toast('이 기기 기록은 그대로 남아 있어요')}}
+async function signOut(){if(fb){try{await fb.A.signOut(fb.auth)}catch(e){}}if(unsub){unsub();unsub=null}
+ USER=null;OWN='guest';P=Object.assign(blank(),loadLocal()||{});ex=null;drill=null;clearInterval(timer);acct();render();syncTxt('로그아웃했어요. 지금은 이 브라우저에만 저장돼요.')}
+$$('googleBtn').onclick=async()=>{const msg=$$('loginMsg');msg.textContent='';
+ if(IS_STANDALONE||IS_INAPP){envNote();msg.textContent='이 화면에서는 Google 로그인을 할 수 없어요. 위 안내를 봐 주세요.';return}
+ const f=await fbReady;if(!f){msg.textContent='로그인 기능을 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.';return}
+ try{const r=await f.A.signInWithPopup(f.auth,new f.A.GoogleAuthProvider());await enterUser(r.user)}
+ catch(e){const c=e&&e.code;msg.textContent=c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request'?'로그인 창이 닫혔어요. 다시 눌러 주세요.':
+  c==='auth/popup-blocked'?'팝업이 차단됐어요. 팝업을 허용한 뒤 다시 눌러 주세요.':
+  c==='auth/unauthorized-domain'?'이 주소가 Firebase 승인된 도메인에 없어요.':'로그인에 실패했어요 ('+(c||'알 수 없는 오류')+')'}};
+$$('guestBtn').onclick=()=>{lsSet('choice','guest');closeSheet('loginM')};
+// 메모장이 쓰는 계정 저장: gasUsers/{uid}/memos/{할당량}
+window.gmCloud={owner:()=>OWN,
+ get:async k=>{if(!USER||!fb)return null;try{const sn=await fb.F.getDoc(fb.F.doc(fb.db,'gasUsers',USER.uid,'memos',k));if(!sn.exists())return null;const d=sn.data();return {pages:JSON.parse(d.pages||'[]'),upd:d.upd||0}}catch(e){console.error(e);return null}},
+ put:(k,M)=>{if(!USER||!fb)return 'local';const pages=JSON.stringify(M.pages);if(pages.length>900000)return 'big';
+  fb.F.setDoc(fb.F.doc(fb.db,'gasUsers',USER.uid,'memos',k),{pages,upd:M.upd||Date.now()}).catch(e=>console.error(e));return 'cloud'}};
+window.gqMemoKey=()=>{if(P&&P.cur&&view==='study'){const {s:x,lv}=sessInfo(P.cur.idx);return {k:'s'+P.cur.round+'-'+P.cur.idx,t:`메모 · ${SUBN[x]} 중요도 ${lv}단계`}}return {k:'free',t:'메모 · 자유 노트'}};
+(async()=>{
+ try{
+  const r=await fetch('data.json');D=await r.json();
+  D.q.forEach(q=>QM[q.id]=q);D.units.forEach(u=>UM[u.id]=u);
+ }catch(e){app.innerHTML='<p>자료를 불러오지 못했습니다. 페이지를 새로고침해 주세요.</p>';return}
+ P=Object.assign(blank(),loadLocal()||{});
+ acct();render();
+ if(!lsGet('choice')){envNote();openSheet('loginM')}
+ fbReady.then(f=>{if(!f){syncTxt('로그인 기능을 불러오지 못해 이 브라우저에만 저장돼요.');return}
+  f.A.onAuthStateChanged(f.auth,u=>{if(u&&(!USER||USER.uid!==u.uid))enterUser(u)})});
+})();
+}
+</script>
+<script>
+{
+// 메모장: 할당량마다 따로 저장되는 손글씨(기본) + 타이핑 메모. 이 기기 브라우저에 저장.
+const $=id=>document.getElementById(id);
+const box=$('memo'),btn=$('memoBtn'),cv=$('mCv'),tx=$('mTx'),ctx=cv.getContext('2d');
+const W=[2,4,7],WN=['가늘게','보통','굵게'];
+let tool='pen',color='#141414',wi=0,mode='pen',key=null,M=null,pg=0,redo=[],cur=null,saveT=null;
+const keyNow=()=>window.gqMemoKey?window.gqMemoKey():{k:'free',t:'메모'};
+const C=()=>window.gmCloud;const own=()=>C()?C().owner():'guest';
+const lk=k=>'gm.memo.'+own()+'.'+k;
+const load=k=>{try{return JSON.parse(localStorage.getItem(lk(k)))}catch(e){return null}};
+let cT=null;
+function save(){M.upd=Date.now();try{localStorage.setItem(lk(key),JSON.stringify(M))}catch(e){$('mPage').textContent='저장 공간이 부족합니다'}
+ if(C()){const k=key,m=M;clearTimeout(cT);cT=setTimeout(()=>{if(C().put(k,m)==='big')$('mPage').textContent='메모가 너무 커서 이 기기에만 저장돼요'},1500)}}
+function open(){
+ const n=keyNow();key=n.k;M=load(key)||{pages:[{s:[],t:''}]};pg=Math.min(pg,M.pages.length-1);if(M.k!==key)pg=0;M.k=key;
+ $('memoTitle').textContent=n.t;box.classList.add('open');btn.setAttribute('aria-expanded','true');size();show();
+ if(C()){const k=key,o=own();C().get(k).then(r=>{if(!r||key!==k||own()!==o)return;if((r.upd||0)>(M.upd||0)){M={k,pages:r.pages.length?r.pages:[{s:[],t:''}],upd:r.upd};try{localStorage.setItem(lk(k),JSON.stringify(M))}catch(e){}pg=Math.min(pg,M.pages.length-1);show()}})}
+}
+function close(){box.classList.remove('open');btn.setAttribute('aria-expanded','false')}
+btn.onclick=()=>box.classList.contains('open')?close():open();
+$('mClose').onclick=close;
+$('mFull').onclick=()=>{const f=box.classList.toggle('full');$('mFull').setAttribute('aria-pressed',f);$('mFull').setAttribute('aria-label',f?'메모 작게 보기':'메모 크게 보기');if(f){box.style.left='';box.style.top='';box.style.right='';box.style.bottom=''}};
+function size(){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;cv.width=Math.max(1,r.width*d);cv.height=Math.max(1,r.height*d);ctx.setTransform(d,0,0,d,0,0);draw()}
+new ResizeObserver(()=>{if(box.classList.contains('open'))size()}).observe(cv);
+function stroke(s){
+ if(s.p.length<1)return;ctx.save();
+ ctx.globalCompositeOperation=s.e?'destination-out':'source-over';ctx.globalAlpha=s.h?0.35:1;
+ ctx.strokeStyle=s.c;ctx.lineCap='round';ctx.lineJoin='round';
+ const p=s.p;
+ if(s.h&&p.length>1){ctx.lineWidth=s.w*4;ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);for(const q of p)ctx.lineTo(q[0],q[1]);ctx.stroke();ctx.restore();return}
+ for(let i=1;i<p.length;i++){ctx.lineWidth=s.w*(s.h?4:1)*(0.5+(p[i][2]??0.5));ctx.beginPath();ctx.moveTo(p[i-1][0],p[i-1][1]);ctx.lineTo(p[i][0],p[i][1]);ctx.stroke()}
+ if(p.length===1){ctx.fillStyle=s.c;ctx.beginPath();ctx.arc(p[0][0],p[0][1],s.w/2,0,7);ctx.fill()}
+ ctx.restore();
+}
+function draw(){ctx.clearRect(0,0,cv.width,cv.height);if(!M)return;M.pages[pg].s.forEach(stroke)}
+function show(){
+ const P=M.pages[pg];$('mPage').textContent=`${pg+1} / ${M.pages.length}쪽`;tx.value=P.t||'';
+ $('mPrev').disabled=pg===0;$('mNext').textContent=pg===M.pages.length-1?'새 쪽 +':'다음 ›';
+ $('mPen').setAttribute('aria-pressed',mode==='pen');$('mType').setAttribute('aria-pressed',mode==='type');
+ $('mTools').style.display=mode==='pen'?'':'none';tx.hidden=mode!=='type';cv.style.pointerEvents=mode==='pen'?'auto':'none';
+ draw();
+}
+const pt=e=>{const r=cv.getBoundingClientRect();return [Math.round((e.clientX-r.left)*10)/10,Math.round((e.clientY-r.top)*10)/10,e.pointerType==='pen'&&e.pressure?Math.round(e.pressure*100)/100:0.5]};
+cv.addEventListener('pointerdown',e=>{if(e.button>0)return;cv.setPointerCapture(e.pointerId);cur={c:color,w:W[wi],e:tool==='er'?1:0,h:tool==='hi'?1:0,p:[pt(e)]};if(cur.e)cur.w=W[wi]*5;redo=[];e.preventDefault()});
+cv.addEventListener('pointermove',e=>{if(!cur)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const v of evs)cur.p.push(pt(v));draw();stroke(cur)});
+const end=()=>{if(!cur)return;M.pages[pg].s.push(cur);cur=null;draw();save()};
+cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+tx.addEventListener('input',()=>{M.pages[pg].t=tx.value;save()});
+$('mPen').onclick=()=>{mode='pen';show()};
+$('mType').onclick=()=>{mode='type';show();tx.focus()};
+const setTool=t=>{tool=t;$('tPen').setAttribute('aria-pressed',t==='pen');$('tHi').setAttribute('aria-pressed',t==='hi');$('tEr').setAttribute('aria-pressed',t==='er')};
+$('tPen').onclick=()=>setTool('pen');$('tHi').onclick=()=>{setTool('hi');if(color==='#141414')pick(document.querySelector('.sw[data-c="#d7261b"]'))};$('tEr').onclick=()=>setTool('er');
+const pick=b=>{color=b.dataset.c;document.querySelectorAll('#memo .sw').forEach(x=>x.setAttribute('aria-pressed',x===b));if(tool==='er')setTool('pen')};
+document.querySelectorAll('#memo .sw').forEach(b=>b.onclick=()=>pick(b));
+$('tW').onclick=()=>{wi=(wi+1)%3;$('tW').textContent=WN[wi]};
+$('tUndo').onclick=()=>{const s=M.pages[pg].s;if(s.length){redo.push(s.pop());draw();save()}};
+$('tRedo').onclick=()=>{if(redo.length){M.pages[pg].s.push(redo.pop());draw();save()}};
+$('mPrev').onclick=()=>{if(pg>0){pg--;redo=[];show()}};
+$('mNext').onclick=()=>{if(pg===M.pages.length-1){M.pages.push({s:[],t:''});save()}pg++;redo=[];show()};
+const cb=$('mClear');cb.onclick=()=>{if(cb.dataset.c!=='1'){cb.dataset.c='1';cb.textContent='한 번 더 누르면 지웁니다';setTimeout(()=>{cb.dataset.c='';cb.textContent='이 쪽 지우기'},3000);return}cb.dataset.c='';cb.textContent='이 쪽 지우기';M.pages[pg]={s:[],t:''};redo=[];save();show()};
+// 창 끌어 옮기기(넓은 화면)
+let drag=null;
+$('memoHead').addEventListener('pointerdown',e=>{if(e.target.tagName==='BUTTON'||innerWidth<=600)return;const r=box.getBoundingClientRect();drag={x:e.clientX-r.left,y:e.clientY-r.top};$('memoHead').setPointerCapture(e.pointerId)});
+$('memoHead').addEventListener('pointermove',e=>{if(!drag)return;const l=Math.max(0,Math.min(innerWidth-box.offsetWidth,e.clientX-drag.x)),t=Math.max(0,Math.min(innerHeight-60,e.clientY-drag.y));box.style.left=l+'px';box.style.top=t+'px';box.style.right='auto';box.style.bottom='auto'});
+$('memoHead').addEventListener('pointerup',()=>drag=null);
+// 할당량이 바뀌면 열려 있는 메모도 바꿈
+let lastOwn=own();setInterval(()=>{if(box.classList.contains('open')&&(keyNow().k!==key||own()!==lastOwn)){pg=0;open()}lastOwn=own()},1500);
+}
+</script>
+</body>
+</html>
